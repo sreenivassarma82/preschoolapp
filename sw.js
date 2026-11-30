@@ -2,9 +2,9 @@
 // Cache application files only. Records, OAuth callbacks and Microsoft requests
 // are never written to Cache Storage by this worker.
 const PREFIX = 'little-ledger-shell-' + encodeURIComponent(new URL(self.registration.scope).pathname) + '-';
-const CACHE = PREFIX + 'v136';
-const BUILD='r136';
-const FILES = ['./', 'bootstrap.js', 'index.html', 'install.html', 'style.css', 'excel.js', 'filtered-export.js', 'cloud.js', 'app.js', 'pwa.js', 'history.js', 'admin.js', 'expenses.js', 'event-collections.js', 'home-dashboard.js', 'financial-pnl.js', 'admin-ui.js', 'performance.js', 'performance-ui.js', 'marksheet-export.js', 'school-documents.js', 'navigation.js', 'admissions.js', 'student-photo.js', 'teacher-profile.js', 'all-branches.js', 'file-transfers.js', 'assets/little-wings-logo.jpg', 'assets/file_000000007004820787f4834b17c5a291.png',
+const CACHE = PREFIX + 'v137';
+const BUILD='r137';
+const FILES = ['./', 'bootstrap.js', 'index.html', 'install.html', 'style.css', 'excel.js', 'filtered-export.js', 'cloud.js', 'app.js', 'pwa.js', 'history.js', 'admin.js', 'expenses.js', 'event-collections.js', 'payment-receipts.js', 'home-dashboard.js', 'financial-pnl.js', 'admin-ui.js', 'performance.js', 'performance-ui.js', 'marksheet-export.js', 'school-documents.js', 'navigation.js', 'admissions.js', 'student-photo.js', 'teacher-profile.js', 'all-branches.js', 'file-transfers.js', 'assets/little-wings-logo.jpg', 'assets/file_000000007004820787f4834b17c5a291.png',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
 const URLS = new Set(FILES.map(path => new URL(path, self.registration.scope).href));
 self.addEventListener('install', event => {
@@ -39,5 +39,6 @@ self.addEventListener('fetch', event => {
     }
   })());
 });
+
 
 
