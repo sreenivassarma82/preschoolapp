@@ -22,7 +22,7 @@ const SchoolDocuments=(()=>{
  '', d.possessive[0].toUpperCase()+d.possessive.slice(1)+' date of birth as per school records is '+d.dob+'.',
  '', 'This certificate is being issued at the request of the above-named student for whatever legal purpose it may serve.',
  '', 'Dated: '+d.issued, 'Place: '+d.place,
- '', 'Yours Sincerely', '', 'For Littlewings Preschool',d.principal,'Principal'
+ '', 'Yours Sincerely', 'For Littlewings Preschool',d.principal,'Principal'
  ];}
  function signed(d){return d.principal.trim().toLowerCase()==='deepti sarma';}
  function preview(d){return '<article class="bonafide"><img class="marksheet-logo" src="assets/little-wings-logo.jpg" alt="Little Wings Preschool logo"><div class="certificate-body"><h2>BONAFIDE CERTIFICATE</h2>'+body(d).map((t,i)=>(signed(d)&&i===body(d).length-2?'<img class="certificate-signature" src="assets/deepti-sarma-signature.png" alt="Signature of Deepti Sarma">':'')+'<p>'+esc(t||'\u00a0')+'</p>').join('')+'</div>'+footerHTML()+'</article>';}

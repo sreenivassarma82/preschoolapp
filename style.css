@@ -105,3 +105,5 @@
 .certificate-signature{display:block;width:105px;height:70px;object-fit:contain;margin:0 0 2px}
 
 .marksheet-signature{width:90px;height:60px;object-fit:contain;vertical-align:middle}
+
+.bonafide .certificate-body p{margin:0 0 10px}.bonafide .certificate-signature{margin-top:0;margin-bottom:0}
