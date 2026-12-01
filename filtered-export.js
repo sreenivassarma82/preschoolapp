@@ -17,8 +17,9 @@ function buildFilteredExport(options){
  const scope='Branch: '+[...bs].map(branchName).join(', ')+' | Academic year: '+[...ys].join(', ')+' | Period: '+(ms.size?[...ms].sort().map(displayMonth).join(', '):'ALL months (Apr–Mar)');
  const summary=[['Branch','(All)','Month','(All)','Period','(All)'],[],['Expense head','Amount paid']];
  for(const c of categories){const rr=records.filter(e=>e.category===c),amount=cents(rr.reduce((n,e)=>n+e.amount,0));if(rr.length&&amount!==0)summary.push([FinanceHeads.label('expense',c),amount]);}
- const total=cents(records.reduce((n,e)=>n+e.amount,0));summary.push(['Grand Total',total]);summary.headerRow=3;summary.expensePivot=true;
+ const total=cents(records.reduce((n,e)=>n+e.amount,0));summary.push(['Grand Total',total]);summary.headerRow=3;summary.expenseFilters=true;
  const details=[['Branch','Academic year','Date paid','Expense head','Subhead','Narration','Amount paid','Method','Reference','Bill date','Month','Period'],...records.map(e=>[branchName(e.branchId),e.year,displayDate(e.date),FinanceHeads.label('expense',e.category),e.subhead,e.narration,e.amount,e.method,e.reference,e.billDate?displayDate(e.billDate):'',displayMonth(e.date.slice(0,7)),e.year])];
+ for(let i=3;i<summary.length-1;i++){const row=i+1,last=details.length,criterion=cell=>'IF('+cell+'="(All)","*",SUBSTITUTE(SUBSTITUTE(SUBSTITUTE('+cell+',"~","~~"),"*","~*"),"?","~?"))',exact='"="&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(A'+row+',"~","~~"),"*","~*"),"?","~?")';summary[i][1]={formula:last>1?'SUMIFS(Details!$G$2:$G$'+last+',Details!$D$2:$D$'+last+','+exact+',Details!$A$2:$A$'+last+','+criterion('$B$1')+',Details!$K$2:$K$'+last+','+criterion('$D$1')+',Details!$L$2:$L$'+last+','+criterion('$F$1')+')':'0',result:summary[i][1]};}summary[summary.length-1][1]={formula:summary.length>4?'SUM(B4:B'+(summary.length-1)+')':'0',result:total};
  return{sheets:{'Summary':summary,'Details':details},expenses:records.length,total};
  }
  if(o.kind==='staff'){
