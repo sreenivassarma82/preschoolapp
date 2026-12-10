@@ -107,3 +107,5 @@
 .marksheet-signature{width:90px;height:60px;object-fit:contain;vertical-align:middle}
 
 .bonafide .certificate-body p{margin:0 0 10px}.bonafide .certificate-signature{margin-top:0;margin-bottom:0}
+
+.installment-reference{font-size:12px;white-space:normal;max-width:260px}.installment-summary{margin:12px 0}.installment-summary p{white-space:normal}#installmentMasterForm details{margin:12px 0;padding:12px;border:1px solid #dcebd3;border-radius:8px}#installmentMasterForm summary{font-weight:700;cursor:pointer}
