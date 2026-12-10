@@ -21,11 +21,11 @@ const BlankAdmissionForm=(()=>{
  field('Mobile number:',70,890,520);field('Other contact number (optional):',650,890,520);
  field('Residential address:',70,960,1100);line(70,1025,1100);section('FEES & INSTALLMENT REFERENCE',1080);
  field('Annual school fee:',70,1120,330);field('Discount:',445,1120,300);field('Net school fee:',790,1120,380);
- text('Installment scheme:',70,1190,19);check('3 installments (default)',290,1190);check('Monthly (Apr–Mar)',650,1190);
+ text('Installment scheme:',70,1190,19);check('3 installments',290,1190);check('Monthly',530,1190);text('Fixed monthly amount:',750,1190,18);line(950,1194,220);
  field('Installment 1:',70,1235,330);field('Installment 2:',445,1235,330);field('Installment 3:',820,1235,350);
- text('Monthly amounts (if applicable):',70,1300,18);const months=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];months.forEach((m,i)=>{const xx=70+(i%6)*185,yy=1335+Math.floor(i/6)*40;text(m,xx,yy,17);line(xx+40,yy+3,125);});
- text('Installments are for reference only. Collections may be of any amount.',70,1420,17);section('ACKNOWLEDGMENT',1465);
- text('Parent signatory:',70,1505,18);check('Father',255,1505);check('Mother',410,1505);field('Parent signature:',70,1545,520);field('Staff signature / acknowledged by:',650,1545,520);
+
+ text('Installments are for reference only. Collections may be of any amount.',70,1310,17);section('ACKNOWLEDGMENT',1385);
+ text('Parent signatory:',70,1425,18);check('Father',255,1425);check('Mother',410,1425);field('Parent signature:',70,1485,520);field('Staff signature / acknowledged by:',650,1485,520);
  text('Notes:',70,1610,18);line(150,1615,1020);
  line(70,1640,1100);let fy=1665;for(const address of SchoolDocuments.addresses){ctx.font='14px Arial';let row='';for(const word of address.split(' ')){if(ctx.measureText(row+' '+word).width>1100&&row){text(row,70,fy,14);fy+=17;row=word;}else row+=(row?' ':'')+word;}text(row,70,fy,14);fy+=18;}if(fy>H)throw Error('The address footer is too long for one A4 page.');
  const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',0.96));if(!blob)throw Error('Could not create the admission form PDF.');if(TeacherProfile.teacher()||TeacherProfile.atLogin())throw Error('Sign in as administrator to download.');return Marksheet.jpegPDF([new Uint8Array(await blob.arrayBuffer())],W,H);
