@@ -195,3 +195,8 @@ References never change annual fees, discounts, actual dues or permitted collect
 Excel reports now begin with a compact Summary driven by Branch, Academic year, Month, Grade and Status dropdowns. Month options in the summary follow the selected academic year. The implementation uses ordinary SUMIFS/AVERAGEIFS formulas, saved results and data-validation lists rather than native PivotTable caches. Hidden Report data contains only the data already selected for the report and supports recalculation; visible detail sheets remain available for traceability. Student names are full first/middle/surname values in one field.
 
 Collections have separate amount-by-fee-type and branch/grade/school-fee-status tables. Collection amounts follow the selected months; student status, dues and installment allocation use all saved school-fee payments. School, Annual Day and Picnic amounts remain separate. Income/expense summaries use underlying dated records and include net income/loss. Existing expense downloads retain their working two-sheet layout. Individual marksheets and receipt PDFs keep their document layouts.
+
+
+### r162 — responsive popups and compact finance actions
+
+Popups contain wide content within the screen width. A sticky horizontal scrollbar with left/right controls appears when popup content needs horizontal scrolling; wide tables remain reachable without scrolling to their last row. Income, Expenses and financial report buttons use the compact student-fee action sizing. Finance history action buttons stack within a bounded column. Browser checks cover every static popup at 360, 768 and 1440 pixel widths, scrollbar movement and finance action sizing.
