@@ -91,3 +91,8 @@ R36: Image pasting works directly anywhere inside the student admission form, in
 - Refunds are linked expense records, so backup and incremental OneDrive persistence use the established expense path. Original receipts remain intact. Fee balances, installments and collection reports use net received amounts; accounting income remains gross with refunds counted once as expenses. Cancelled admissions remain excluded from dues.
 - New validation prevents refunds exceeding recorded collections and prevents receipt changes/deletions that would invalidate existing refunds. Teacher and branch guards apply.
 - Verified with student-refunds.cjs, mobile Chromium create/edit/error/draft checks and relevant income, finance, collections, reports, installment, receipt, PWA and shared-storage suites. Microsoft Excel on Android was not directly available for testing.
+
+
+## r164 — Excel financial summary formula limit
+
+Reproduced the Summary formula repair with 19 expense heads: Total expenses was 12,566 characters and Net income/(loss) was 14,530, exceeding Excel's 8,192-character limit. Totals now aggregate the existing filter-sensitive metric cells using short SUMIF formulas; net income references the two total cells. Added a workbook-wide formula-length guard and regression coverage for many-head reports, cached totals and empty reports. Existing downloaded files need to be downloaded again. Microsoft Excel itself is not installed in this environment.

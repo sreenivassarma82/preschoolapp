@@ -1,6 +1,8 @@
 'use strict';
 // Dependency-free OOXML workbook. Text cells use inline strings, never formulas.
 function makeWorkbook(sheets){if(typeof ReportPivots!=='undefined')sheets=ReportPivots.prepare(sheets);
+ // Catch Excel's hard formula limit before writing a file that would need repair.
+ for(const [sheet,rows] of Object.entries(sheets))for(const [r,row] of rows.entries())for(const cell of row)if(cell&&typeof cell.formula==='string'&&cell.formula.length>8192)throw Error('Excel formula is too long in '+sheet+' row '+(r+1)+'. Narrow the report filters and retry.');
  const enc=new TextEncoder(),xml=s=>String(s??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
  const files=[],names=Object.keys(sheets),ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
  const col=n=>{let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
