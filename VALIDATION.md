@@ -82,3 +82,12 @@ R34: Student collections use School fees, Annual day fees and Picnic fees (Sport
 R35: Admission photos support pasting copied images into a dedicated photo paste area (Ctrl+V) or clicking Paste photo to read an image from the clipboard on supported browsers. Clipboard access is requested only on a user click. Includes a preview, clear replacement, saved-photo removal and normal file upload. The same PNG/JPEG/WebP and 1 MB limits apply. Pasted photos use the existing saved photo field and work with existing marksheets/backups. Asynchronous reads block admission save until ready and are invalidated when another student/form or photo source is selected. Tests cover saved bytes, preview, paste/button inputs, unsupported/denied clipboard access, invalid files, clear/remove, upload precedence and stale-request isolation.
 
 R36: Image pasting works directly anywhere inside the student admission form, including the photo file field, without selecting the separate paste box. Only image clipboard content is intercepted; text pastes remain normal. Preview is inside the bordered photo field. Form listener is installed once and ignores an image paste already handled by the photo area. Tests cover direct form paste and unaffected text paste.
+
+
+## r163 — branch sales and student fee refunds
+
+- Other Income includes Books sales, Stationery sales and Uniform sales for every branch.
+- Fees & payments and the student payment popup support recording, editing and deleting refunds for School, Annual Day and Picnic fees. Refunds retain date, method, reference, reason, student/admission identity and branch/year.
+- Refunds are linked expense records, so backup and incremental OneDrive persistence use the established expense path. Original receipts remain intact. Fee balances, installments and collection reports use net received amounts; accounting income remains gross with refunds counted once as expenses. Cancelled admissions remain excluded from dues.
+- New validation prevents refunds exceeding recorded collections and prevents receipt changes/deletions that would invalidate existing refunds. Teacher and branch guards apply.
+- Verified with student-refunds.cjs, mobile Chromium create/edit/error/draft checks and relevant income, finance, collections, reports, installment, receipt, PWA and shared-storage suites. Microsoft Excel on Android was not directly available for testing.
