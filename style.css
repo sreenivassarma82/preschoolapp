@@ -118,3 +118,6 @@ dialog{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);min-width:0;o
 @media(max-width:750px){dialog{padding:16px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}dialog .grid,dialog .grid.three{grid-template-columns:minmax(0,1fr)}.dialog-scroll-controls{bottom:-8px}#view.finance-view .panel{padding:14px}#view.finance-view .finance-actions{min-width:120px}#view.finance-view .toolbar>button{max-width:180px}}
 
 #view.finance-view .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#view.finance-view label{min-width:0}#view.finance-view input:not([type=checkbox]):not([type=radio]),#view.finance-view select,#view.finance-view textarea{min-width:0;max-width:100%}@media(max-width:750px){#view.finance-view .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Let overview tables scroll inside their grid panels on small screens. */
+.split,.split>.panel{min-width:0}

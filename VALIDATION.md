@@ -96,3 +96,12 @@ R36: Image pasting works directly anywhere inside the student admission form, in
 ## r164 — Excel financial summary formula limit
 
 Reproduced the Summary formula repair with 19 expense heads: Total expenses was 12,566 characters and Net income/(loss) was 14,530, exceeding Excel's 8,192-character limit. Totals now aggregate the existing filter-sensitive metric cells using short SUMIF formulas; net income references the two total cells. Added a workbook-wide formula-length guard and regression coverage for many-head reports, cached totals and empty reports. Existing downloaded files need to be downloaded again. Microsoft Excel itself is not installed in this environment.
+
+
+## r165 — general error audit
+
+- Fixed Overview grid panels expanding beyond narrow phone screens; class tables now stay within their panels with horizontal scrolling.
+- Removed the system-managed Student fee refunds head from new master-item choices and reject attempts to create a manual refund item. Existing saved masters remain readable; actual refunds continue through student payment history. Kept normal expense-head order stable.
+- Updated seven outdated test expectations: current Summary/Details expense workbook and formatted export dates; removal of category export filters; Home refund columns; explicit performance term independent of the calendar; system-managed refund-head exclusion.
+- All 91 automated logic/export/storage/access tests passed, all 30 app JavaScript files passed syntax checks, and Chromium exercised 138 screen/branch/viewport combinations (360, 768 and 1440 pixels) without runtime errors or horizontal page overflow. Thirteen generated Excel workbooks passed ZIP/XML/openpyxl checks; all 32 included formulas tokenized and remained within Excel length limits.
+- Tests used fictional local fixtures and mocked OneDrive operations. No production student records were edited. Live Microsoft sign-in/OneDrive service and Microsoft Excel itself were not available for direct testing.
