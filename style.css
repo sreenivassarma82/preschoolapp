@@ -121,3 +121,6 @@ dialog{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);min-width:0;o
 
 /* Let overview tables scroll inside their grid panels on small screens. */
 .split,.split>.panel{min-width:0}
+
+/* Sports Day masters, searchable winners and results. */
+.sports-position,.sports-group,.sports-student-choice{min-width:0;max-width:100%}.sports-position{margin:20px 0;border:1px solid #cbdcc3;border-radius:8px;padding:16px}.sports-position legend{font-weight:700;color:#347608}.sports-group{border-top:1px solid #e0ead9;margin-top:12px;padding-top:12px}.sports-group[hidden]{display:none}.sports-group h3{font-size:16px;margin:0 0 10px}.sports-student-choice label{display:block;margin-bottom:8px}.sports-student-choice select,.sports-student-choice input{width:100%;min-width:0}.sports-winner-names{white-space:normal;min-width:180px;max-width:420px}.sports-actions button{font-size:12px;padding:6px 8px;margin:2px}.sports-filters label{min-width:0;max-width:100%}.sports-filters input,.sports-filters select{max-width:100%}@media(max-width:600px){.sports-position{padding:12px}.sports-position .grid{grid-template-columns:minmax(0,1fr)}.sports-sections{gap:6px}.sports-sections button{padding:7px 9px;font-size:12px}}
